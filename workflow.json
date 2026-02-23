@@ -1,0 +1,195 @@
+{
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "Project Brief",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "manager_agent",
+        "type": "Agent",
+        "label": "Creative Director Manager",
+        "nodeCategory": "agent",
+        "agent_id": "699bef06437dd16e089322a6",
+        "agent_name": "Creative Director Manager",
+        "provider": "openai",
+        "model": "gpt-4.1"
+      },
+      {
+        "id": "trend_analyst",
+        "type": "Agent",
+        "label": "Trend Analyst Agent",
+        "nodeCategory": "agent",
+        "agent_id": "699beef02efdce1c246e3688",
+        "agent_name": "Trend Analyst Agent",
+        "provider": "perplexity",
+        "model": "sonar-pro"
+      },
+      {
+        "id": "concept_generator",
+        "type": "Agent",
+        "label": "Concept Generator Agent",
+        "nodeCategory": "agent",
+        "agent_id": "699beef0fb62c45cbd3bea2f",
+        "agent_name": "Concept Generator Agent",
+        "provider": "openai",
+        "model": "gpt-4.1"
+      },
+      {
+        "id": "visual_prompt",
+        "type": "Agent",
+        "label": "Visual Prompt Agent",
+        "nodeCategory": "agent",
+        "agent_id": "699beef02cac6aad5e1e3fa5",
+        "agent_name": "Visual Prompt Agent",
+        "provider": "openai",
+        "model": "gpt-4.1"
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Ideation Package",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      { "source": "input_node", "target": "manager_agent" },
+      { "source": "manager_agent", "target": "trend_analyst" },
+      { "source": "manager_agent", "target": "concept_generator" },
+      { "source": "manager_agent", "target": "visual_prompt" },
+      { "source": "trend_analyst", "target": "output_node" },
+      { "source": "concept_generator", "target": "output_node" },
+      { "source": "visual_prompt", "target": "output_node" }
+    ]
+  },
+  "agents": [
+    {
+      "node_id": "trend_analyst",
+      "agent_id": "699beef02efdce1c246e3688",
+      "name": "Trend Analyst Agent",
+      "description": "Researches current graphic design trends, popular visual styles, and emerging aesthetics relevant to the project brief using real-time web search",
+      "role": "Design Trend Research Specialist",
+      "provider": "perplexity",
+      "model": "sonar-pro",
+      "temperature": 0.3,
+      "top_p": 1,
+      "is_sub_agent": true,
+      "response_schema": {
+        "trends": [
+          {
+            "trend_name": "string",
+            "description": "string",
+            "relevance": "string",
+            "example_applications": ["string"]
+          }
+        ]
+      }
+    },
+    {
+      "node_id": "concept_generator",
+      "agent_id": "699beef0fb62c45cbd3bea2f",
+      "name": "Concept Generator Agent",
+      "description": "Produces 3-5 distinct creative concept directions for the project, each with a concept name, narrative description, key visual elements, emotional tone, and differentiation rationale",
+      "role": "Creative Concept Strategist",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.8,
+      "top_p": 0.95,
+      "is_sub_agent": true,
+      "response_schema": {
+        "concepts": [
+          {
+            "concept_name": "string",
+            "summary": "string",
+            "description": "string",
+            "key_visual_elements": ["string"],
+            "emotional_tone": "string",
+            "differentiation": "string"
+          }
+        ]
+      }
+    },
+    {
+      "node_id": "visual_prompt",
+      "agent_id": "699beef02cac6aad5e1e3fa5",
+      "name": "Visual Prompt Agent",
+      "description": "Crafts structured, actionable visual prompts for each concept — including color palette suggestions (hex codes), typography pairings, composition guidelines, texture/pattern recommendations, and mood board descriptors",
+      "role": "Visual Design Prompt Specialist",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "is_sub_agent": true,
+      "response_schema": {
+        "visual_prompts": [
+          {
+            "concept_name": "string",
+            "color_palette": [{ "hex_code": "string", "color_name": "string" }],
+            "typography": {
+              "heading_font": "string",
+              "body_font": "string",
+              "pairing_rationale": "string"
+            },
+            "composition_guidelines": ["string"],
+            "textures_and_patterns": ["string"],
+            "mood_descriptors": ["string"]
+          }
+        ]
+      }
+    },
+    {
+      "node_id": "manager_agent",
+      "agent_id": "699bef06437dd16e089322a6",
+      "name": "Creative Director Manager",
+      "description": "Coordinates the ideation workflow — routes the project brief to all sub-agents, aggregates trend insights, creative concepts, and visual prompts into a unified ideation package for the designer",
+      "role": "Creative Director and Ideation Coordinator",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.4,
+      "top_p": 1,
+      "is_manager": true,
+      "managed_agents": [
+        "699beef02efdce1c246e3688",
+        "699beef0fb62c45cbd3bea2f",
+        "699beef02cac6aad5e1e3fa5"
+      ],
+      "response_schema": {
+        "executive_summary": "string",
+        "trends": [
+          {
+            "trend_name": "string",
+            "description": "string",
+            "relevance": "string",
+            "example_applications": ["string"]
+          }
+        ],
+        "concepts": [
+          {
+            "concept_name": "string",
+            "summary": "string",
+            "description": "string",
+            "key_visual_elements": ["string"],
+            "emotional_tone": "string",
+            "differentiation": "string"
+          }
+        ],
+        "visual_prompts": [
+          {
+            "concept_name": "string",
+            "color_palette": [{ "hex_code": "string", "color_name": "string" }],
+            "typography": {
+              "heading_font": "string",
+              "body_font": "string",
+              "pairing_rationale": "string"
+            },
+            "composition_guidelines": ["string"],
+            "textures_and_patterns": ["string"],
+            "mood_descriptors": ["string"]
+          }
+        ]
+      }
+    }
+  ]
+}

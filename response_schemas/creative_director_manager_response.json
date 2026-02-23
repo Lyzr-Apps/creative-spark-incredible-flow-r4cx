@@ -1,0 +1,116 @@
+{
+  "agent_name": "Creative Director Manager",
+  "agent_id": "699bef06437dd16e089322a6",
+  "description": "Coordinates the ideation workflow \u2014 routes the project brief to all sub-agents, aggregates trend insights, creative concepts, and visual prompts into a unified ideation package for the designer",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "executive_summary": "string",
+    "trends": [
+      {
+        "trend_name": "string",
+        "description": "string",
+        "relevance": "string",
+        "example_applications": [
+          "string"
+        ]
+      }
+    ],
+    "concepts": [
+      {
+        "concept_name": "string",
+        "summary": "string",
+        "description": "string",
+        "key_visual_elements": [
+          "string"
+        ],
+        "emotional_tone": "string",
+        "differentiation": "string"
+      }
+    ],
+    "visual_prompts": [
+      {
+        "concept_name": "string",
+        "color_palette": [
+          {
+            "hex_code": "string",
+            "color_name": "string"
+          }
+        ],
+        "typography": {
+          "heading_font": "string",
+          "body_font": "string",
+          "pairing_rationale": "string"
+        },
+        "composition_guidelines": [
+          "string"
+        ],
+        "textures_and_patterns": [
+          "string"
+        ],
+        "mood_descriptors": [
+          "string"
+        ]
+      }
+    ]
+  },
+  "example_response": {
+    "executive_summary": "sample string",
+    "trends": [
+      {
+        "trend_name": "sample string",
+        "description": "sample string",
+        "relevance": "sample string",
+        "example_applications": [
+          "sample string"
+        ]
+      }
+    ],
+    "concepts": [
+      {
+        "concept_name": "sample string",
+        "summary": "sample string",
+        "description": "sample string",
+        "key_visual_elements": [
+          "sample string"
+        ],
+        "emotional_tone": "sample string",
+        "differentiation": "sample string"
+      }
+    ],
+    "visual_prompts": [
+      {
+        "concept_name": "sample string",
+        "color_palette": [
+          {
+            "hex_code": "sample string",
+            "color_name": "sample string"
+          }
+        ],
+        "typography": {
+          "heading_font": "sample string",
+          "body_font": "sample string",
+          "pairing_rationale": "sample string"
+        },
+        "composition_guidelines": [
+          "sample string"
+        ],
+        "textures_and_patterns": [
+          "sample string"
+        ],
+        "mood_descriptors": [
+          "sample string"
+        ]
+      }
+    ]
+  },
+  "has_module_outputs": true,
+  "module_outputs_example": {
+    "artifact_files": [
+      {
+        "file_url": "https://example.com/image.png"
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "agents": {
+    "trend_analyst": {
+      "agent_id": "699beef02efdce1c246e3688",
+      "name": "Trend Analyst Agent"
+    },
+    "concept_generator": {
+      "agent_id": "699beef0fb62c45cbd3bea2f",
+      "name": "Concept Generator Agent"
+    },
+    "visual_prompt": {
+      "agent_id": "699beef02cac6aad5e1e3fa5",
+      "name": "Visual Prompt Agent"
+    },
+    "creative_director": {
+      "agent_id": "699bef06437dd16e089322a6",
+      "name": "Creative Director Manager"
+    }
+  },
+  "manager_agent_id": "699bef06437dd16e089322a6"
+}
